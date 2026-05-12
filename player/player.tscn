@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://cgn5jidwhcpqb"]
+
+[ext_resource type="Script" uid="uid://b7yise2pkfttr" path="res://player/scripts/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://bkavyfmefbaf" path="res://player/states/idle.gd" id="2_g1dw6"]
+[ext_resource type="Script" uid="uid://vowi7eej7esy" path="res://player/states/run.gd" id="3_yw30f"]
+[ext_resource type="Script" uid="uid://chdmtdtna2ohl" path="res://player/states/jump.gd" id="4_qjkh3"]
+[ext_resource type="Script" uid="uid://bj13gl8ovygxu" path="res://player/states/fall.gd" id="5_g6k8r"]
+[ext_resource type="Script" uid="uid://b2kbov71ugx4d" path="res://player/states/crouch.gd" id="6_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://b8il2s7yd7wug" path="res://player/sprites/Vaeloria_Movement.png" id="7_boad6"]
+[ext_resource type="Script" uid="uid://c6jgka45wwerb" path="res://player/scripts/input_hints.gd" id="8_hg6s5"]
+[ext_resource type="Texture2D" uid="uid://cv41rnmpkwbdb" path="res://player/sprites/input_icons.png" id="9_8t03j"]
+
+[sub_resource type="Animation" id="Animation_rgyib"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(192, 64, 96, 64)]
+}
+
+[sub_resource type="Animation" id="Animation_boad6"]
+resource_name = "crouch"
+length = 0.2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(672, 128, 96, 64), Rect2(0, 128, 96, 64)]
+}
+
+[sub_resource type="Animation" id="Animation_hg6s5"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 64, 96, 64), Rect2(192, 64, 96, 64), Rect2(288, 64, 96, 64), Rect2(384, 64, 96, 64), Rect2(480, 64, 96, 64), Rect2(576, 64, 96, 64), Rect2(672, 64, 96, 64), Rect2(768, 64, 96, 64), Rect2(512, 64, 64, 64)]
+}
+
+[sub_resource type="Animation" id="Animation_2ieo8"]
+resource_name = "jump"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(96, 128, 96, 64), Rect2(192, 128, 96, 64), Rect2(288, 128, 96, 64), Rect2(384, 128, 96, 64), Rect2(480, 128, 96, 64), Rect2(576, 128, 96, 64)]
+}
+
+[sub_resource type="Animation" id="Animation_8t03j"]
+resource_name = "run"
+length = 2.0
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(96, 0, 96, 64), Rect2(192, 0, 96, 64), Rect2(288, 0, 96, 64), Rect2(384, 0, 96, 64), Rect2(480, 0, 96, 64), Rect2(576, 0, 96, 64), Rect2(672, 0, 96, 64), Rect2(6, 0, 96, 64)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ieo8"]
+_data = {
+&"RESET": SubResource("Animation_rgyib"),
+&"crouch": SubResource("Animation_boad6"),
+&"idle": SubResource("Animation_hg6s5"),
+&"jump": SubResource("Animation_2ieo8"),
+&"run": SubResource("Animation_8t03j")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_boad6"]
+height = 60.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rgyib"]
+height = 50.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boad6"]
+size = Vector2(24, 3)
+
+[node name="Player" type="CharacterBody2D" unique_id=1354748523 groups=["Player"]]
+z_index = 1
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_oul6g")
+move_speed = 170.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755136066]
+position = Vector2(0, -32)
+texture = ExtResource("7_boad6")
+region_enabled = true
+region_rect = Rect2(192, 64, 96, 64)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=318033825]
+libraries/ = SubResource("AnimationLibrary_2ieo8")
+speed_scale = 2.5
+
+[node name="States" type="Node" parent="." unique_id=553612067]
+
+[node name="Idle" type="Node" parent="States" unique_id=564864147]
+unique_name_in_owner = true
+script = ExtResource("2_g1dw6")
+
+[node name="Run" type="Node" parent="States" unique_id=828280773]
+unique_name_in_owner = true
+script = ExtResource("3_yw30f")
+
+[node name="Jump" type="Node" parent="States" unique_id=949035379]
+unique_name_in_owner = true
+script = ExtResource("4_qjkh3")
+jump_velocity = 400.0
+
+[node name="Fall" type="Node" parent="States" unique_id=1842766103]
+unique_name_in_owner = true
+script = ExtResource("5_g6k8r")
+coyote_time = 0.115
+jump_buffer_time = 0.2
+
+[node name="Crouch" type="Node" parent="States" unique_id=1759872998]
+unique_name_in_owner = true
+script = ExtResource("6_g6k8r")
+deceleration_rate = 8.0
+
+[node name="CollisionShapeStand" type="CollisionShape2D" parent="." unique_id=1943343593]
+position = Vector2(0, -31)
+shape = SubResource("CapsuleShape2D_boad6")
+
+[node name="CollisionShapeCrouch" type="CollisionShape2D" parent="." unique_id=1044155502]
+position = Vector2(0, -26)
+shape = SubResource("CapsuleShape2D_rgyib")
+disabled = true
+
+[node name="Label" type="Label" parent="." unique_id=1181832880]
+visible = false
+offset_left = -34.0
+offset_top = -88.0
+offset_right = 33.0
+offset_bottom = -65.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="OneWayPlatformShapeCast" type="ShapeCast2D" parent="." unique_id=1740775914]
+position = Vector2(0, -3)
+enabled = false
+shape = SubResource("RectangleShape2D_boad6")
+target_position = Vector2(0, 6)
+max_results = 12
+collision_mask = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2028180146]
+process_mode = 3
+position = Vector2(0, -55)
+
+[node name="InputHints" type="Node2D" parent="." unique_id=4177589]
+script = ExtResource("8_hg6s5")
+
+[node name="Sprite2D" type="Sprite2D" parent="InputHints" unique_id=1417320333]
+position = Vector2(0, -71)
+texture = ExtResource("9_8t03j")
+hframes = 16
+frame = 13

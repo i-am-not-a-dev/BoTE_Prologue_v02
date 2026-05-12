@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b48w1mi1odtmq"]
+
+[ext_resource type="Script" uid="uid://dd1ov4ps8af8j" path="res://general/PlayerSpawn/player_spawn.gd" id="1_470v5"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iqx85"]
+load_path = "res://.godot/imported/Vaeloria_Movement.png-f4bc1c10cae55f5572c97bef647e3e51.ctex"
+
+[node name="PlayerSpawn" type="Node2D" unique_id=1462777171]
+script = ExtResource("1_470v5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1794340588]
+modulate = Color(0.69375, 0.1875, 0.75, 1)
+z_index = 100
+position = Vector2(0, -31)
+texture = SubResource("CompressedTexture2D_iqx85")
+region_enabled = true
+region_rect = Rect2(192, 64, 96, 64)
