@@ -20,18 +20,24 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if event.keycode == KEY_F5:
 			save_game()
 		elif event.keycode == KEY_F7:
-			load_game()
-		
+			load_game( current_slot )
+		elif event.keycode == KEY_1:
+			current_slot = 0
+		elif event.keycode == KEY_2:
+			current_slot = 1
+		elif event.keycode == KEY_3:
+			current_slot = 2
 	pass
 
 
-func create_new_game_save() -> void:
+func create_new_game_save( slot : int ) -> void:
+	current_slot = slot
 	var new_game_scene : String = "uid://c3l8nmi1by363"
 	discovered_areas.append( new_game_scene )
 	save_data = {
 		"scene_path" : new_game_scene,
 		"x" : 0,
-		"y" : 0,
+		"y" : 1,
 		"hp" : 20,
 		"max_hp" : 20,
 		"dash" : false,
@@ -41,7 +47,7 @@ func create_new_game_save() -> void:
 		"persistent_data" : persistent_data,
 	}
 	#store data
-	var save_file = FileAccess.open( get_file_name() , FileAccess.WRITE )
+	var save_file = FileAccess.open( get_file_name( current_slot ) , FileAccess.WRITE )
 	save_file.store_line( JSON.stringify( save_data ) )
 	pass
 
@@ -60,22 +66,25 @@ func save_game() -> void:
 		"discovered_areas" : discovered_areas,
 		"persistent_data" : persistent_data,
 	}
-	var save_file = FileAccess.open( get_file_name() , FileAccess.WRITE )
+	var save_file = FileAccess.open( get_file_name( current_slot ) , FileAccess.WRITE )
 	save_file.store_line( JSON.stringify( save_data ) )
+	
+	
+	save_file.close()
+	
+	
+	#load_game( slot )
 	pass
 
 
 
 
 
-func load_game() -> void:
-	
-	
-	if not FileAccess.file_exists( get_file_name() ):
+func load_game( slot : int ) -> void:
+	if not FileAccess.file_exists( get_file_name( current_slot ) ):
 		return
-	
-	
-	var save_file = FileAccess.open( get_file_name(), FileAccess.READ )
+	current_slot = slot
+	var save_file = FileAccess.open( get_file_name( current_slot ), FileAccess.READ )
 	save_data = JSON.parse_string( save_file.get_line() )
 	
 	persistent_data = save_data.get( "persistent_data", {})
@@ -83,11 +92,11 @@ func load_game() -> void:
 	var scene_path : String = save_data.get( "scene_path", "uid://c3l8nmi1by363" )
 	SceneManager.transition_scene( scene_path, "", Vector2.ZERO, "up" )
 	await SceneManager.new_scene_ready
-	setup_player(true)
+	setup_player()
 	pass
 
-
-func setup_player(set_position : bool = false) -> void:
+#set_position : bool = false
+func setup_player() -> void:
 	var player : Player = null 
 	while not player:
 		player = get_tree().get_first_node_in_group( "Player" )
@@ -100,13 +109,15 @@ func setup_player(set_position : bool = false) -> void:
 	player.double_jump = save_data.get( "double_jump", false)
 	player.ground_slam = save_data.get( "ground_slam", false)
 	
-	if set_position:
-		player.global_position = Vector2(
+	player.global_position = Vector2(
 			save_data.get( "x", 0),
 			save_data.get( "y", 0),
 		)
 	pass
 
 
-func get_file_name() -> String:
+func get_file_name( _slot : int ) -> String:
 	return "user://" + SLOTS[ current_slot ] + ".sav"
+
+func save_file_exists( _slot : int ) -> bool:
+	return FileAccess.file_exists( get_file_name( current_slot ) )

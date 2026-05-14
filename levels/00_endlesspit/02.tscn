@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://c0rrrdgjh73tp" path="res://general/level_transition/level_transition.tscn" id="4_cdrqt"]
 [ext_resource type="Texture2D" uid="uid://cg1uvifycfthu" path="res://levels/sprites/Try2/Hills_01.png" id="5_ohf22"]
 [ext_resource type="Texture2D" uid="uid://cit5whhbhfjo" path="res://levels/sprites/Try2/Hills_02.png" id="6_7003w"]
-[ext_resource type="PackedScene" uid="uid://b48w1mi1odtmq" path="res://general/PlayerSpawn/player_spawn.tscn" id="9_8eeqw"]
 
 [node name="02" type="Node2D" unique_id=76377926]
 
@@ -167,16 +166,14 @@ width = 2240
 height = 732
 metadata/_custom_type_script = "uid://sbtodo3kqxrx"
 
-[node name="LevelTransition" parent="." unique_id=356227198 instance=ExtResource("4_cdrqt")]
-position = Vector2(-69, 5)
-size = 8
-target_level = "uid://c3l8nmi1by363"
-
 [node name="LevelTransition2" parent="." unique_id=1224549072 instance=ExtResource("4_cdrqt")]
 position = Vector2(2168, 0)
 size = 8
 location = 1
 target_level = "uid://do7e6udgy2gl0"
 
-[node name="PlayerSpawn" parent="." unique_id=1462777171 instance=ExtResource("9_8eeqw")]
-position = Vector2(-24, 0)
+[node name="LevelTransition" parent="." unique_id=356227198 instance=ExtResource("4_cdrqt")]
+position = Vector2(-72, 0)
+size = 8
+target_level = "uid://c3l8nmi1by363"
+target_area_name = "LevelTransition2"
