@@ -116,8 +116,8 @@ func setup_player() -> void:
 	pass
 
 
-func get_file_name( _slot : int ) -> String:
-	return "user://" + SLOTS[ current_slot ] + ".sav"
+func get_file_name( slot : int ) -> String:
+	return "user://" + SLOTS[ slot ] + ".sav"
 
-func save_file_exists( _slot : int ) -> bool:
-	return FileAccess.file_exists( get_file_name( current_slot ) )
+func save_file_exists( slot : int ) -> bool:
+	return FileAccess.file_exists( get_file_name( slot ) )

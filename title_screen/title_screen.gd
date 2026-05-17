@@ -74,18 +74,18 @@ func show_load_game_menu() -> void:
 	load_slot_01.grab_focus()
 	
 	load_slot_01.disabled = not SaveManager.save_file_exists( 0 )
-	load_slot_02.disabled = not SaveManager.save_file_exists( 0 )
-	load_slot_03.disabled = not SaveManager.save_file_exists( 0 )
+	load_slot_02.disabled = not SaveManager.save_file_exists( 1 )
+	load_slot_03.disabled = not SaveManager.save_file_exists( 2 )
 	
 	pass
 
 
 func _on_new_game_pressed( slot : int ) -> void:
 	SaveManager.create_new_game_save( slot )
-	#SceneManager.tranisition_scene(
-			#"uid://c3l8nmi1by363",
-			#"", Vector2.ZERO, "up"
-		#)
+	SceneManager.transition_scene(
+			"uid://c3l8nmi1by363",
+			"", Vector2.ZERO, "up"
+		)
 	pass
 
 func _on_load_game_pressed( slot : int ) -> void:
