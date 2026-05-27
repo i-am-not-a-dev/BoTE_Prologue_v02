@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://df1tj13o5q2l8"]
+
+[ext_resource type="Script" uid="uid://b224wmqlfv3er" path="res://00_global/player_hud/player_hud.gd" id="1_vb1bs"]
+[ext_resource type="Texture2D" uid="uid://bkxd6xyk030cu" path="res://00_global/player_hud/health_bar_frame.png" id="2_26715"]
+
+[sub_resource type="Gradient" id="Gradient_tdgrf"]
+offsets = PackedFloat32Array(0.004310345, 1)
+colors = PackedColorArray(0.09803922, 0.10980392, 0.13333334, 1, 0.09803922, 0.10980392, 0.13333334, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4jtec"]
+gradient = SubResource("Gradient_tdgrf")
+height = 16
+
+[sub_resource type="Gradient" id="Gradient_maesk"]
+colors = PackedColorArray(0.7764706, 0.25490198, 0.23529412, 1, 0.847156, 0.32589707, 0.2729089, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u06p2"]
+gradient = SubResource("Gradient_maesk")
+height = 16
+
+[node name="PlayerHud" type="CanvasLayer" unique_id=2065883873]
+process_mode = 3
+layer = 2
+script = ExtResource("1_vb1bs")
+
+[node name="Control" type="Control" parent="." unique_id=1255720106]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="HPMarginContainer" type="MarginContainer" parent="Control" unique_id=2112939459]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 72.0
+offset_bottom = 28.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control/HPMarginContainer" unique_id=2054013409]
+layout_mode = 2
+texture = ExtResource("2_26715")
+region_rect = Rect2(0, 0, 40, 20)
+patch_margin_left = 27
+patch_margin_right = 7
+axis_stretch_horizontal = 1
+
+[node name="HPBar" type="TextureProgressBar" parent="Control/HPMarginContainer/NinePatchRect" unique_id=702259257]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 6.0
+offset_right = -3.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 50.0
+rounded = true
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_4jtec")
+texture_progress = SubResource("GradientTexture2D_u06p2")

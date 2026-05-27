@@ -32,6 +32,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func create_new_game_save( slot : int ) -> void:
 	current_slot = slot
+	discovered_areas.clear()
+	persistent_data.clear()
 	var new_game_scene : String = "uid://c3l8nmi1by363"
 	discovered_areas.append( new_game_scene )
 	save_data = {
@@ -49,6 +51,8 @@ func create_new_game_save( slot : int ) -> void:
 	#store data
 	var save_file = FileAccess.open( get_file_name( current_slot ) , FileAccess.WRITE )
 	save_file.store_line( JSON.stringify( save_data ) )
+	save_file.close()
+	load_game( slot )
 	pass
 
 
@@ -68,12 +72,6 @@ func save_game() -> void:
 	}
 	var save_file = FileAccess.open( get_file_name( current_slot ) , FileAccess.WRITE )
 	save_file.store_line( JSON.stringify( save_data ) )
-	
-	
-	save_file.close()
-	
-	
-	#load_game( slot )
 	pass
 
 
