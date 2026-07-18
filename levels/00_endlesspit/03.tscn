@@ -16,7 +16,6 @@ tile_set = ExtResource("1_8fgjs")
 z_index = 256
 position = Vector2(0, -448)
 script = ExtResource("2_oqwte")
-width = 1088
 height = 732
 metadata/_custom_type_script = "uid://sbtodo3kqxrx"
 
@@ -36,4 +35,4 @@ position = Vector2(64, 0)
 
 [node name="SavePoint" parent="." unique_id=397837759 instance=ExtResource("5_wd4ng")]
 z_index = 0
-position = Vector2(433, 0)
+position = Vector2(480, 0)

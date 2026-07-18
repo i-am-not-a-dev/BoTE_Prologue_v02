@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://o3mt2vrs7dws"]
 
 [ext_resource type="Script" uid="uid://dcuimmyirg08w" path="res://general/save_point/save_point.gd" id="1_5y7y7"]
-[ext_resource type="Texture2D" uid="uid://c0c3e4ktfaedt" path="res://general/save_point/save_point.png" id="1_a0gwv"]
+[ext_resource type="Texture2D" uid="uid://b41hffcpt8772" path="res://general/save_point/SolarisStatueStill_SavePoint.png" id="2_5y7y7"]
 [ext_resource type="FontFile" uid="uid://dkwv4snbkvvs5" path="res://general/fonts/alagard/alagard.ttf" id="2_f82ql"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f82ql"]
@@ -86,8 +86,8 @@ z_index = 1
 script = ExtResource("1_5y7y7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2037710212]
-position = Vector2(0, -24)
-texture = ExtResource("1_a0gwv")
+position = Vector2(0, -64)
+texture = ExtResource("2_5y7y7")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=848165075]
 collision_layer = 0
@@ -100,6 +100,7 @@ shape = SubResource("RectangleShape2D_f82ql")
 debug_color = Color(0.9590723, 0, 0.53411967, 0)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1061419418]
+visible = false
 color = Color(0.86624557, 0.3120324, 0.5809963, 1)
 texture = SubResource("GradientTexture2D_8soah")
 
